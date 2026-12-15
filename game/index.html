@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothlight Market — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1 id="game-title">Mothlight Market</h1>
+        <p id="scene-name">Scene 1 · Lantern Row Night Market</p>
+      </div>
+    </div>
+    <div id="left-counter" aria-live="polite">
+      <span id="left-number">9</span>
+      <span id="left-label">LEFT<br>TO FIND</span>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">TIME</span><span id="timer-text">2:30</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score-text">0</span></div>
+      <div class="stat"><span class="stat-label">STREAK</span><span id="streak-text">×0</span></div>
+      <div class="stat"><span class="stat-label">FOUND</span><span id="found-text">0 / 9</span></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="hint-button" type="button">Hint <span id="hint-count">3</span></button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart</button>
+      <button id="sound-button" type="button">Sound on</button>
+      <button id="help-button" type="button">Help</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-bar"></div></div>
+  <p id="message-line" aria-live="polite">Two pictures, nine sneaky changes. Click a difference on either picture.</p>
+
+  <main id="panels">
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag">PICTURE A</span><span class="panel-note">the original</span></figcaption>
+      <canvas id="panel-a" width="600" height="450" tabindex="0" aria-label="Picture A. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="versus-badge" aria-hidden="true">≠</div>
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag tag-b">PICTURE B</span><span class="panel-note">the altered copy</span></figcaption>
+      <canvas id="panel-b" width="600" height="450" tabindex="0" aria-label="Picture B. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+  </main>
+
+  <footer id="scene-strip">
+    <span id="strip-label">SCENES</span>
+    <div id="scene-buttons"></div>
+    <span id="keys-note">Mouse: click either picture &nbsp;·&nbsp; Keys: arrows + Enter mark, H hint, M mute, R restart, Esc pause</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Paused</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-actions"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/draw-helpers.js"></script>
+<script src="js/scene-lantern-market.js"></script>
+<script src="js/scene-clock-workshop.js"></script>
+<script src="js/scene-rooftop-garden.js"></script>
+<script src="js/scene-registry.js"></script>
+<script src="js/audio-synth.js"></script>
+<script src="js/game-state.js"></script>
+<script src="js/render-panels.js"></script>
+<script src="js/hud-and-screens.js"></script>
+<script src="js/input-keyboard-mouse.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
